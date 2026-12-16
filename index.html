@@ -40,17 +40,21 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 <a id="ctaFixed" class="cta" href="https://uplcm.com/4/12237402" target="_blank">🛒 LANJUT KE SHOPEE</a>
 
 <script>
-  // JEBAKAN BACK KEUR PENGUNJUNG - BARU ASUP OGE KENA!
-var linkShopeeAwal = "https://uplcm.com/4/12237402"; // GANTI KU LINK MANEH
-var kenaJebakAwal = false;
+// 2 JEBAKAN JADI 1 - BIAR TEU PAADU
+var linkJebak = "https://uplcm.com/4/12237402";
+var kenaKe = 0;
 
+history.pushState(null, null, location.href);
 history.pushState(null, null, location.href);
 history.pushState(null, null, location.href);
 
 window.addEventListener('popstate', function(){
-  if(!kenaJebakAwal){
-    kenaJebakAwal = true;
-    window.location.href = linkShopeeAwal;
+  kenaKe++;
+  if(kenaKe === 1){
+    window.location.href = linkJebak;
+    history.pushState(null, null, location.href);
+  } else if(kenaKe === 2){
+    window.location.href = daftar[index].shopee;
   }
 });
 var daftar = [
@@ -103,12 +107,6 @@ video.onended = function(){
   if(index < daftar.length - 1){ putar(index+1); }
   else { window.location.href = daftar[index].shopee; }
 };
-
-history.pushState(null, null, location.href);
-history.pushState(null, null, location.href);
-window.addEventListener('popstate', function(){
-  window.location.href = daftar[index].shopee;
-});
 
 putar(0);
 </script>
