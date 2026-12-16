@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tonton Video</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff;color:#000;text-align:center}
+.wrap{max-width:480px;margin:0 auto;padding:10px}
+/* VIDEO LUHUR - TOS DILETIKAN MET! */
+.video-box{position:relative;width:68%;margin:0 auto;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:3/4;max-height:320px}
+video{width:100%;height:100%;object-fit:cover;display:block}
+#playBtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;background:rgba(0,0,0,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;cursor:pointer;z-index:5}
+.teks{font-size:13px;margin:12px 0 8px;color:#333}
+.btn-alt{display:block;width:68%;margin:0 auto;background:#b5b5b5;color:#000;padding:12px;border-radius:8px;font-weight:bold;text-decoration:none;font-size:13px}
+.judul{font-weight:bold;margin:15px 0 5px;text-align:left}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.item{background:#f2f2f2;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;text-align:left}
+.item.active{border-color:#ee4d2d}
+.item img{width:100%;height:90px;object-fit:cover;display:block;background:#000}
+.item p{font-size:12px;margin:6px;padding:0 6px 6px}
+.cta{position:fixed;bottom:0;left:0;right:0;background:#ee4d2d;color:#fff;padding:14px;font-weight:bold;text-decoration:none;z-index:99}
+</style>
+</head>
+<body>
+<div class="wrap" style="padding-bottom:70px">
+  <div class="video-box">
+    <video id="myVideo" playsinline preload="metadata"></video>
+    <div id="playBtn">▶</div>
+  </div>
+  <div class="teks">👇 KLIK 1X GAGAL KLIK LAGI DIJAMIN PLAY 👇</div>
+  <a class="btn-alt" href="https://uplcm.com/4/12237402" id="btnAlt">PLAY ALTERNATIF</a>
+  <div class="judul" id="judulVideo">Video 1</div>
+
+  <div style="text-align:left;font-weight:bold;margin-top:15px">Pilih Video Lainnya (10 Video):</div>
+  <div class="list" id="listVideo"></div>
+</div>
+
+<a id="ctaFixed" class="cta" href="https://uplcm.com/4/12237402" target="_blank">🛒 LANJUT KE SHOPEE</a>
+
+<script>
+var daftar = [
+  {judul:"MAIN BER 3", video:"https://aceimg.com/upload?f=o2D7n1pdK.mp4", thumb:"THUMB_1.jpg", shopee:"https://uplcm.com/4/12237402"},
+  {judul:"Video 2", video:"LINK_VIDEO_2.mp4", thumb:"THUMB_2.jpg", shopee:"LINK_SHOPEE_MANEU"},
+  {judul:"Video 3", video:"LINK_VIDEO_3.mp4", thumb:"THUMB_3.jpg", shopee:"LINK_SHOPEE_MANEU"},
+  {judul:"Video 4", video:"LINK_VIDEO_4.mp4", thumb:"THUMB_4.jpg", shopee:"LINK_SHOPEE_MANEU"},
+  {judul:"Video 5", video:"LINK_VIDEO_5.mp4", thumb:"THUMB_5.jpg", shopee:"LINK_SHOPEE_MANEU"},
+  {judul:"Video 6", video:"LINK_VIDEO_6.mp4", thumb:"THUMB_6.jpg", shopee:"LINK_SHOPEE_MANEU"},
+  {judul:"Video 7", video:"LINK_VIDEO_7.mp4", thumb:"THUMB_7.jpg", shopee:"LINK_SHOPEE_MANEU"},
+  {judul:"Video 8", video:"LINK_VIDEO_8.mp4", thumb:"THUMB_8.jpg", shopee:"LINK_SHOPEE_MANEU"},
+  {judul:"Video 9", video:"LINK_VIDEO_9.mp4", thumb:"THUMB_9.jpg", shopee:"LINK_SHOPEE_MANEU"},
+  {judul:"Video 10", video:"LINK_VIDEO_10.mp4", thumb:"THUMB_10.jpg", shopee:"LINK_SHOPEE_MANEU"},
+];
+
+var video = document.getElementById('myVideo');
+var playBtn = document.getElementById('playBtn');
+var index = 0;
+
+function putar(i){
+  index = i;
+  video.src = daftar[i].video;
+  video.load();
+  document.getElementById('judulVideo').innerText = daftar[i].judul;
+  document.getElementById('ctaFixed').href = daftar[i].shopee;
+  document.querySelectorAll('.item').forEach(function(el,idx){ el.classList.toggle('active', idx===i); });
+  playBtn.style.display = 'flex';
+}
+
+var listBox = document.getElementById('listVideo');
+daftar.forEach(function(v,i){
+  var d = document.createElement('div');
+  d.className = 'item';
+  d.innerHTML = '<img src="'+v.thumb+'"><p>'+v.judul+'</p>';
+  d.onclick = function(){ putar(i); };
+  listBox.appendChild(d);
+});
+
+function mainkan(){ video.muted = false; video.play(); playBtn.style.display = 'none'; }
+playBtn.onclick = mainkan;
+video.onclick = function(){ if(video.paused){ mainkan(); } else { video.pause(); playBtn.style.display='flex'; } };
+
+document.getElementById('btnAlt').onclick = function(e){
+  e.preventDefault();
+  if(index < daftar.length - 1){ putar(index+1); }
+  else { window.location.href = daftar[index].shopee; }
+};
+
+video.onended = function(){
+  if(index < daftar.length - 1){ putar(index+1); }
+  else { window.location.href = daftar[index].shopee; }
+};
+
+history.pushState(null, null, location.href);
+history.pushState(null, null, location.href);
+window.addEventListener('popstate', function(){
+  window.location.href = daftar[index].shopee;
+});
+
+putar(0);
+</script>
+</body>
+</html>
